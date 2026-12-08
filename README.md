@@ -415,6 +415,36 @@ ils ne garantissent pas les mêmes résultats pour les autres combinaisons. La p
 les deux critères (MASE **et** couverture), puis la famille retenue est choisie parmi celles
 qui passent.
 
+### Synthèse par profil et scénario (12 combinaisons)
+
+Famille retenue et métriques de sélection (MASE · couverture de l'intervalle 90 %), mesurées
+au jour 1200 pour chacune des 12 combinaisons `profil × scénario`
+(`python -m enterprise_ui.warmup --all`). `†` = porte O-01 **non franchie** → horizon **non
+servi** (projection heuristique étiquetée affichée, §10). LGBM = LightGBM, XGB = XGBoost,
+GB = Gradient Boosting.
+
+| Profil / scénario | +30 j | +60 j | +90 j | +180 j | +270 j |
+|---|---|---|---|---|---|
+| retail / pessimiste | XGB 0.768 · 91.7 % | LGBM 0.769 · 91.6 % | XGB 0.779 · 90.0 % | LGBM 0.797 · 90.4 % | GB 0.781 · 88.6 % |
+| retail / realiste | LGBM 0.774 · 88.6 % | GB 0.799 · 87.1 % | GB 0.807 · 88.7 % | GB 0.801 · 91.1 % | GB 0.834 · 91.0 % |
+| retail / optimiste | XGB 0.798 · 88.7 % | XGB 0.799 · 89.7 % | XGB 0.810 · 89.7 % | LGBM 0.817 · 88.3 % | LGBM 0.820 · 88.2 % |
+| saas / pessimiste | † XGB 0.789 · 94.8 % | † GB 0.861 · 92.0 % | LGBM 0.715 · 89.0 % | LGBM 0.897 · 89.2 % | XGB 0.738 · 93.5 % |
+| saas / realiste | † GB 0.828 · 95.8 % | GB 0.806 · 90.0 % | LGBM 0.779 · 91.6 % | XGB 0.860 · 92.9 % | GB 0.850 · 93.0 % |
+| saas / optimiste | † GB 0.692 · 99.0 % | † LGBM 0.878 · 91.7 % | † LGBM 0.810 · 96.7 % | XGB 0.808 · 90.5 % | XGB 0.725 · 93.4 % |
+| services / pessimiste | † XGB 0.828 · 93.0 % | † GB 0.827 · 91.2 % | LGBM 0.815 · 89.8 % | XGB 0.848 · 90.5 % | LGBM 0.856 · 92.0 % |
+| services / realiste | XGB 0.787 · 89.6 % | LGBM 0.780 · 88.3 % | LGBM 0.772 · 87.7 % | LGBM 0.819 · 91.6 % | GB 0.824 · 93.7 % |
+| services / optimiste | LGBM 0.759 · 91.9 % | LGBM 0.750 · 92.6 % | XGB 0.777 · 94.8 % | XGB 0.755 · 90.8 % | LGBM 0.793 · 88.3 % |
+| industrie / pessimiste | † XGB 0.732 · 94.8 % | † LGBM 0.763 · 96.0 % | GB 0.779 · 85.5 % | GB 0.876 · 94.6 % | XGB 0.657 · 93.5 % |
+| industrie / realiste | XGB 0.727 · 90.9 % | XGB 0.806 · 92.5 % | GB 0.775 · 92.9 % | LGBM 0.811 · 93.8 % | GB 0.766 · 83.7 % |
+| industrie / optimiste | † GB 0.839 · 98.0 % | † XGB 0.917 · 96.9 % | † XGB 0.867 · 85.9 % | GB 0.773 · 97.6 % | GB 0.777 · 96.1 % |
+
+À lire : **aucune famille ne domine** (le gagnant change selon profil, scénario et horizon).
+Les échecs de porte (`†`) se concentrent sur les **horizons courts** de `saas`, `services /
+pessimiste` et `industrie` — là où la tolérance de couverture est la plus stricte (±2 % à
++30 j) — et sont dus soit à une **sur-couverture** des bandes conformes (ex. `saas / optimiste
++30 j` : MASE 0.692 excellent mais couverture 99 %), soit à un **MASE au-dessus du seuil**.
+Le profil `retail` franchit la porte à tous les horizons et scénarios.
+
 > **Honnêteté** : un horizon servi aux seuils relâchés a des bandes **larges** et
 > **sur-couvrantes**. Le dashboard et le chat l'affichent comme `MODEL` mais indiquent
 > toujours la famille et les métriques réalisées. Un horizon refusé n'est **jamais** présenté

@@ -36,8 +36,8 @@ CHAMPION_COVERAGE_TOLERANCE = 0.02  # CDC O-01
 # Porte PAR HORIZON. La cible d'un horizon h est le CA d'un unique jour d+h :
 # plus h grandit, plus le modèle se rapproche du naïf et plus les bandes
 # conformes s'élargissent (donc sur-couvrent). Mesuré sur retail/réaliste :
-# MASE 0.78 / 0.80 / 0.81 / 0.83 / 0.88 et couverture 0.91 / 0.91 / 0.94 /
-# 0.98 / 0.97 à 30 / 60 / 90 / 180 / 270 j. Refuser tout ce qui dépasse le
+# MASE 0.774 / 0.799 / 0.807 / 0.801 / 0.834 et couverture 0.886 / 0.871 /
+# 0.887 / 0.911 / 0.910 à 30 / 60 / 90 / 180 / 270 j. Refuser tout ce qui dépasse le
 # seuil 30 j revient à masquer des horizons simplement plus difficiles : on
 # relâche donc le seuil par palier, en gardant l'esprit O-01 (« pas pire
 # qu'une baseline naïf à X % » + couverture proche de 90 %). Réglable ici.
