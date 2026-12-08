@@ -11,20 +11,6 @@ entraîné ou d'une donnée réellement observée — jamais d'un placeholder.
 
 ---
 
-## Aperçu du dashboard
-
-Vue d'ensemble : régime économique courant, KPI du jour (revenu cumulé, commandes, VaR 95 %, ES 95 %, drawdown), prévision de revenus avec bandes quantiles (P05–P95), risque, stress test Monte Carlo, et assistant IA.
-
-![Dashboard VERIS — vue d'ensemble](docs/screenshots/dashboard-overview.png)
-
-Assistant IA (LangGraph + Groq) interrogeant la simulation sur les risques à 60 jours :
-
-![Assistant IA — analyse des risques](docs/screenshots/dashboard-assistant-1.png)
-
-![Assistant IA — priorités de gestion](docs/screenshots/dashboard-assistant-2.png)
-
----
-
 ## Sommaire
 
 1. [Vue d'ensemble et architecture](#1-vue-densemble-et-architecture)
@@ -618,6 +604,14 @@ reste identique, ce qui garantit les tests CI et un fonctionnement minimal.
   baisse d'au moins 10 %.
 - **Diagnostic** : `python -m enterprise_ui.check_llm` (voir §2.7).
 
+### 9.3 Exemple de conversation
+
+Assistant Groq connecté, interrogé sur les risques financiers à 60 jours :
+
+![Assistant IA — analyse des risques](docs/screenshots/dashboard-assistant-1.png)
+
+![Assistant IA — priorités de gestion](docs/screenshots/dashboard-assistant-2.png)
+
 ---
 
 ## 10. Dashboard (`enterprise_ui/`)
@@ -625,6 +619,8 @@ reste identique, ce qui garantit les tests CI et un fonctionnement minimal.
 ```powershell
 python -m enterprise_ui.app        # http://127.0.0.1:8050
 ```
+
+![Vue d'ensemble du dashboard VERIS](docs/screenshots/dashboard-overview.png)
 
 - **Démarrage non bloquant** : le serveur démarre tout de suite ; la simulation est générée
   en arrière-plan (`Generating data…` puis activation automatique).
