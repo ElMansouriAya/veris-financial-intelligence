@@ -30,5 +30,9 @@ Desktop.ini
 *.sqlite
 
 # VERIS : cache des prévisions précalculées
-.veris_cache/
+# Les .sqlite du cache sont versionnés VOLONTAIREMENT (déploiement serveur : le
+# clone apporte le cache, aucun warmup à relancer). Les autres *.sqlite / *.db
+# (base applicative, tests) restent ignorés. La négation DOIT suivre « *.sqlite ».
+.veris_cache/*
+!.veris_cache/*.sqlite
 .veris_cache_diag/
