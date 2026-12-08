@@ -11,6 +11,20 @@ entraîné ou d'une donnée réellement observée — jamais d'un placeholder.
 
 ---
 
+## Aperçu du dashboard
+
+Vue d'ensemble : régime économique courant, KPI du jour (revenu cumulé, commandes, VaR 95 %, ES 95 %, drawdown), prévision de revenus avec bandes quantiles (P05–P95), risque, stress test Monte Carlo, et assistant IA.
+
+![Dashboard VERIS — vue d'ensemble](docs/screenshots/dashboard-overview.png)
+
+Assistant IA (LangGraph + Groq) interrogeant la simulation sur les risques à 60 jours :
+
+![Assistant IA — analyse des risques](docs/screenshots/dashboard-assistant-1.png)
+
+![Assistant IA — priorités de gestion](docs/screenshots/dashboard-assistant-2.png)
+
+---
+
 ## Sommaire
 
 1. [Vue d'ensemble et architecture](#1-vue-densemble-et-architecture)
@@ -623,6 +637,9 @@ python -m enterprise_ui.app        # http://127.0.0.1:8050
     pointillé vert + motif hebdomadaire ; **ce n'est pas un modèle ML**. La raison est affichée
     (`selecting models n/5`, `model starts day 211`, `no model passes the gate`, ou couverture
     partielle `x/h d`).
+
+![Dashboard au jour 133 : projection heuristique, aucun modèle encore servi](docs/screenshots/dashboard-heuristic.png)
+
 - **Vues** : *Daily* (par défaut ; validée par la porte de qualité) et *Cumulative*
   (lissée par construction ; bande basée sur une hypothèse de bruit non validée).
 - **Barre du haut** : `Company type`, `Scenario`, revenu mensuel de base (85 000 par défaut,
