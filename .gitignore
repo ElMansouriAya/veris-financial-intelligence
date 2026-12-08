@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.conda/
+
+# Pytest / logs
+.pytest_cache/
+*.log
+pytest_*.txt
+smoke.txt
+
+# Jupyter / IDE
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Base locale
+*.db
+*.sqlite
+
+# VERIS : cache des prévisions précalculées
+.veris_cache/
+.veris_cache_diag/

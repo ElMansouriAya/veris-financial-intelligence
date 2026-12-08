@@ -1,0 +1,22 @@
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.13.1
+scikit-learn==1.6.1
+lightgbm==4.6.0
+xgboost==2.1.4
+hmmlearn==0.3.3
+SQLAlchemy==2.0.40
+psycopg2-binary==2.9.10
+alembic==1.16.5
+pytest==8.4.2
+langgraph>=0.2.0
+langchain-groq>=0.2.0
+langchain-core>=0.3.0
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+dash>=2.14.0
+plotly>=5.18.0
+dash-bootstrap-components>=1.5.0
+fastapi
+uvicorn
+httpx   # nécessaire aux tests de l API (TestClient)
